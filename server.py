@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json, re, os, sys, io, uuid, struct
+AURA_DIR = os.path.dirname(os.path.abspath(__file__))
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
@@ -199,7 +200,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path in ("/", "/index.html"):
-            with open("/root/aura/index.html", "rb") as f:
+            with open(os.path.join(AURA_DIR, "index.html"), "rb") as f:
                 body = f.read()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -207,8 +208,7 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
         elif self.path.startswith("/videos/"):
-            import os
-            ruta = "/root/aura" + self.path
+            ruta = AURA_DIR + self.path
             if os.path.isfile(ruta):
                 with open(ruta, "rb") as f:
                     body = f.read()
@@ -237,8 +237,7 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self._send(404, {"error": "not found"})
         elif self.path.startswith("/frames/"):
-            import os
-            ruta = "/root/aura" + self.path
+            ruta = AURA_DIR + self.path
             if os.path.isfile(ruta):
                 with open(ruta, "rb") as f:
                     body = f.read()
